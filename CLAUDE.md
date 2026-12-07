@@ -15,7 +15,6 @@ Single-page portfolio for Muhammed Jifri (HR Consultant & Business Operations Ex
 - Positioning: HR consulting + business operations for entrepreneurs; no "HR ecosystem" or school-collaboration wording.
 - Contact: WhatsApp +91 73567 41944; Instagram @jifri.edusolve (venture handles: @edusolvelearn, @skillflylearn, @edudot.pm).
 - Brand sections use a single centered column. Keep Vision/Expertise styling consistent with them.
-- Known cleanup: unused `.why*` CSS rules remain from a removed section.
 
 ## Run
 Open `index.html` in a browser, or `python3 -m http.server` in this folder.
