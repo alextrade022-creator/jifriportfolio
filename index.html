@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muhammed Jifri — Edu Solve · Edu Dot · Skill Fly</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/jifri-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2545">
 <meta name="description" content="Muhammed Jifri — HR Consultant &amp; Business Operations Expert. Founder of Edu Solve, Skill Fly and Edu Dot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -71,7 +75,9 @@
     border-bottom:1px solid var(--line);
   }
   nav .wrap{display:flex; align-items:center; justify-content:space-between; height:74px;}
-  .brandmark{font-family:var(--display); font-weight:800; font-size:19px;}
+  .brandmark{display:flex; align-items:center;}
+  .brandmark img{height:54px; width:auto; display:block;}
+  @media (max-width:780px){ .brandmark img{height:42px;} }
   .navlinks{display:flex; align-items:center; gap:8px;}
   .navlinks a{
     text-decoration:none; font-size:14px; font-weight:700; padding:9px 16px; border-radius:100px;
@@ -271,14 +277,15 @@
   .cta p{color:rgba(255,255,255,0.7); max-width:520px; margin:0 auto 34px; font-weight:500;}
   .cta-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
 
-  footer{padding:36px 0; text-align:center; font-size:13.5px; color:var(--ink-soft); font-weight:600; background:var(--paper-2);}
+  .footer-logo{display:block; margin:0 auto 18px; width:320px; max-width:80%; height:auto;}
+  footer{padding:40px 20px 36px; text-align:center; font-size:13.5px; color:var(--ink-soft); font-weight:600; background:var(--paper-2);}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <div class="brandmark">M. Jifri</div>
+    <a href="#" class="brandmark" aria-label="Muhammed Jifri — home"><img src="assets/jifri-logo.svg" alt="Muhammed Jifri — HR Consultant cum Business Operations Expert" width="266" height="54"></a>
     <div class="navlinks">
       <a href="#ecosystem">Ecosystem</a>
       <a href="#edusolve">Edu Solve</a>
@@ -466,6 +473,7 @@
 </section>
 
 <footer>
+  <img class="footer-logo" src="assets/jifri-logo.svg" alt="Muhammed Jifri logo" width="320" height="65">
   Muhammed Jifri — Founder &amp; CCO, Edu Solve · Edu Dot · Skill Fly · Kozhikode, Kerala
 </footer>
 
