@@ -21,5 +21,5 @@ Open `index.html` in a browser, or `python3 -m http.server` in this folder.
 
 ## Deploy
 - Every push to `main` uploads the site to Hostinger (jifrimuhammed.com) via `.github/workflows/deploy-hostinger.yml` (FTP secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`).
-- The owner has asked that edits they request go live without a pull request: commit on the working branch, push it, then push the same commits to `main` (fast-forward) and check the "Deploy to Hostinger" run. If it fails with an FTP timeout, re-run the failed job once.
+- The owner has asked that edits they request go live without a pull request: commit on the working branch, push it, then push the same commits to `main` (fast-forward) and check the "Deploy to Hostinger" run. The workflow already retries the upload up to 3 times; if the run still fails, re-run the failed job once.
 - Rebuild `jifri-website-hostinger.zip` (index.html, .htaccess, favicon.ico, site.webmanifest, assets/) when site files change.

@@ -29,7 +29,11 @@ jobs:
       - name: Get the website files
         uses: actions/checkout@v4
 
-      - name: Upload to Hostinger
+      # Hostinger's FTP server sometimes times out when connecting, so the
+      # upload is tried up to 3 times, with a pause before each retry.
+      - name: Upload to Hostinger (try 1)
+        id: try1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -37,6 +41,59 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           port: 21
+          timeout: 60000
+          local-dir: ./
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          # Only the website goes online: not the repo's own files or the zip.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            CLAUDE.md
+            README.md
+            *.zip
+
+      - name: Wait before retrying
+        if: steps.try1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Upload to Hostinger (try 2)
+        id: try2
+        if: steps.try1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: 21
+          timeout: 60000
+          local-dir: ./
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          # Only the website goes online: not the repo's own files or the zip.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            CLAUDE.md
+            README.md
+            *.zip
+
+      - name: Wait before the last try
+        if: steps.try2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload to Hostinger (try 3)
+        if: steps.try2.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: 21
+          timeout: 60000
           local-dir: ./
           server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
           # Only the website goes online: not the repo's own files or the zip.
