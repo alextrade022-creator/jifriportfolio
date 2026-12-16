@@ -5,6 +5,7 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Serve SVG logos with the right type
 AddType image/svg+xml .svg
+AddType application/manifest+json .webmanifest
 
 # Cache images, CSS and JS in the browser
 <IfModule mod_expires.c>
