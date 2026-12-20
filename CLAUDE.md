@@ -17,7 +17,7 @@ Single-page portfolio for Muhammed Jifri (HR Consultant & Business Operations Ex
 - Positioning: HR consulting + business operations for entrepreneurs; no "HR ecosystem" or school-collaboration wording.
 - Contact: WhatsApp +91 73567 41944; Instagram @jifrimuhammed.co (venture handles: @edusolvelearn, @skillflylearn, @edudot.pm).
 - Personal profiles (header, footer, Connect section, JSON-LD `sameAs`): https://www.instagram.com/jifrimuhammed.co, https://www.threads.com/@jifrimuhammed.co, https://www.linkedin.com/in/muhammed-jifri-761393340
-- SEO: white-hat only (no keyword stuffing, no bought links). Daily routine notes live in `SEO-LOG.md` (not deployed).
+- SEO: white-hat only (no keyword stuffing, no bought links). Daily routine notes live in `SEO-LOG.md` (not deployed). A scheduled task, "Daily SEO routine", runs every day at 6:44 IST in the `jifriportfolio` cloud environment (allows jifrimuhammed.com): about 10 minutes of work, one improvement per run.
 - Brand sections use a single centered column. Keep Vision/Expertise styling consistent with them.
 
 ## Run

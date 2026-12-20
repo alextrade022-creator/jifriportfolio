@@ -21,6 +21,9 @@ The daily run uses the web search tool available to Claude. Its results come fro
 - [ ] Send the EduSolve About page, EduDot and Skill Fly website links so they can be added to the site's sameAs data
 - [ ] Decide on splitting the site into separate About / Ventures / Contact pages (asked 2026-12-20, no answer yet)
 
+## Schedule
+Daily at 6:44 IST (scheduled task "Daily SEO routine"), about 10 minutes per run, one improvement per run.
+
 ## Ideas backlog (one per run)
 - Article: Online tuition for Gulf families: what Kerala parents abroad should look for
 - Article: Team management basics for first-time founders
@@ -34,5 +37,10 @@ The daily run uses the web search tool available to Claude. Its results come fro
 ## Runs
 
 ### 2026-12-20 — setup (by hand, not a scheduled run)
-- Rankings: not checked yet (first scheduled run will record the baseline).
+- Baseline rankings (Claude web search tool, US results, not Google; before the new pages were indexed):
+  - site:jifrimuhammed.com: 0 pages indexed (none of the 13 results were from the site)
+  - "Muhammed Jifri EduSolve": not found
+  - "Muhammed Jifri": not found. Results are dominated by Kerala scholar Sayyid Muhammad Jifri Muthukkoya Thangal (Wikipedia and many mirrors) and Habib Ali al-Jifri. Expect the plain name to be the hardest keyword.
+  - "Muhammed Jifri Kozhikode", "Muhammed Jifri HR consultant": not checked in the setup run.
 - Changes: new title, meta description, H1 "Muhammed Jifri", Person JSON-LD with sameAs, Open Graph + share image, canonical URL, sitemap.xml, robots.txt, www/index.html redirects, social links (Instagram, Threads, LinkedIn) in header, footer and Connect section, Insights blog with first article "5 HR Systems Every Growing Small Business Needs".
+- Live check after deploy: all new URLs return 200; /index.html redirects to /; title and H1 correct.
