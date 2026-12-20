@@ -3,7 +3,9 @@
 Single-page portfolio for Muhammed Jifri (HR Consultant & Business Operations Expert; Founder of Edu Solve, Skill Fly, Edu Dot). Shared with prospective business collaborators.
 
 ## Structure
-- `index.html` — whole site (HTML + CSS in one file, no build step). Images in `assets/`.
+- `index.html` — home page (HTML + inline CSS, no build step). Images in `assets/`.
+- `insights/` — blog. `insights/index.html` lists posts (newest first); each post is `insights/<slug>/index.html`, made from `templates/article.html` (fill every `{{...}}`, BlogPosting JSON-LD). Inner pages use `assets/page.css` (bump `?v=` when it changes).
+- SEO files: `sitemap.xml` (add every new page with `lastmod`), `robots.txt`, `assets/og-image.jpg` (1200×630 share image). Person JSON-LD lives in the home page `<head>`.
 - Sections in order: nav, hero, vision, core expertise, ecosystem, Edu Solve, Skill Fly, Edu Dot, contact CTA, footer.
 
 ## Brand
@@ -11,9 +13,11 @@ Single-page portfolio for Muhammed Jifri (HR Consultant & Business Operations Ex
 - Fonts: Poppins (display), Inter (body).
 
 ## Rules
-- Titles: Founder & CCO for Edu Solve; "Founder" only (HR consulting focus) for Skill Fly and Edu Dot.
+- Titles: "Founder" of all three (Edu Solve, Skill Fly, Edu Dot). Spell the name "Muhammed Jifri" everywhere. Page title: "Muhammed Jifri – Founder, EduSolve | HR Consultant, Kozhikode"; the home page has one H1, "Muhammed Jifri".
 - Positioning: HR consulting + business operations for entrepreneurs; no "HR ecosystem" or school-collaboration wording.
-- Contact: WhatsApp +91 73567 41944; Instagram @jifri.edusolve (venture handles: @edusolvelearn, @skillflylearn, @edudot.pm).
+- Contact: WhatsApp +91 73567 41944; Instagram @jifrimuhammed.co (venture handles: @edusolvelearn, @skillflylearn, @edudot.pm).
+- Personal profiles (header, footer, Connect section, JSON-LD `sameAs`): https://www.instagram.com/jifrimuhammed.co, https://www.threads.com/@jifrimuhammed.co, https://www.linkedin.com/in/muhammed-jifri-761393340
+- SEO: white-hat only (no keyword stuffing, no bought links). Daily routine notes live in `SEO-LOG.md` (not deployed).
 - Brand sections use a single centered column. Keep Vision/Expertise styling consistent with them.
 
 ## Run
@@ -22,4 +26,4 @@ Open `index.html` in a browser, or `python3 -m http.server` in this folder.
 ## Deploy
 - Every push to `main` uploads the site to Hostinger (jifrimuhammed.com) via `.github/workflows/deploy-hostinger.yml` (FTP secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`).
 - The owner has asked that edits they request go live without a pull request: commit on the working branch, push it, then push the same commits to `main` (fast-forward) and check the "Deploy to Hostinger" run. The workflow already retries the upload up to 3 times; if the run still fails, re-run the failed job once.
-- Rebuild `jifri-website-hostinger.zip` (index.html, .htaccess, favicon.ico, site.webmanifest, assets/) when site files change.
+- Rebuild `jifri-website-hostinger.zip` (index.html, .htaccess, favicon.ico, site.webmanifest, robots.txt, sitemap.xml, insights/, assets/) when site files change.

@@ -1,7 +1,14 @@
 # Force HTTPS
 RewriteEngine On
+# One address only: https://jifrimuhammed.com (no www, no /index.html)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301]
+
+DirectoryIndex index.html
 
 # Serve SVG logos with the right type
 AddType image/svg+xml .svg
@@ -15,10 +22,11 @@ AddType application/manifest+json .webmanifest
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType image/x-icon "access plus 1 month"
   ExpiresByType text/css "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType application/javascript "access plus 1 week"
 </IfModule>
 
 # Compress text files
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/xml text/plain application/manifest+json
 </IfModule>
